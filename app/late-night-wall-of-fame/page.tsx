@@ -1,7 +1,26 @@
+import type { Metadata } from 'next';
 import Layout from '@/components/Layout';
 import HomepageBackground from '@/components/HomepageBackground';
 import Link from 'next/link';
+import { IoCamera, IoArrowBack, IoLogoInstagram, IoRestaurantOutline } from 'react-icons/io5';
 import WallOfFameGallery from '@/components/WallOfFameGallery';
+
+export const metadata: Metadata = {
+  title: 'Late Night Wall of Fame',
+  description:
+    'See late-night platters, biryani, and food photos from UCF Knights at Knights Curry Express in Orlando.',
+  alternates: {
+    canonical: 'https://www.knightscurryexpress.com/late-night-wall-of-fame',
+  },
+  openGraph: {
+    title: 'Late Night Wall of Fame | Knights Curry Express',
+    description:
+      'Real Knights. Real Platters. Real Late Nights at Knights Curry Express near UCF.',
+    url: 'https://www.knightscurryexpress.com/late-night-wall-of-fame',
+    siteName: 'Knights Curry Express',
+    type: 'website',
+  },
+};
 
 export default function LateNightWallOfFamePage() {
   return (
@@ -13,22 +32,22 @@ export default function LateNightWallOfFamePage() {
         <section className="py-12 sm:py-16 text-center">
           <div className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8">
             <div className="inline-flex items-center justify-center gap-3 mb-6">
-              <ion-icon name="camera" className="text-5xl text-primary"></ion-icon>
+              <IoCamera aria-hidden="true" className="text-5xl text-primary-dark" />
               <h1 className="text-4xl sm:text-5xl md:text-6xl font-display font-black text-neutral-900">
                 Late Night Wall of Fame
               </h1>
             </div>
             <p className="text-base sm:text-lg text-neutral-700 mb-4 max-w-2xl mx-auto">
-              Follow us on Instagram <a href="https://instagram.com/knightscurryexpress" target="_blank" rel="noopener noreferrer" className="text-primary font-semibold hover:underline">@knightscurryexpress</a> for real late-night pics from UCF student and you might get featured (or win a free platter).
+              Follow us on Instagram <a href="https://instagram.com/knightscurryexpress" target="_blank" rel="noopener noreferrer" className="text-primary-dark font-semibold hover:underline">@knightscurryexpress<span className="sr-only"> (opens in a new tab)</span></a> for real late-night pics from UCF students and you might get featured (or win a free platter).
             </p>
             <p className="text-xl sm:text-2xl font-bold text-neutral-900 mb-8">
               Real Knights. Real Platters. Real Late Nights.
             </p>
             <Link
               href="/late-night-specials"
-              className="inline-flex items-center gap-2 text-primary font-semibold hover:gap-3 transition-all duration-300"
+              className="inline-flex items-center gap-2 py-2 px-3 text-primary-dark font-semibold hover:gap-3 transition-all duration-300"
             >
-              <ion-icon name="arrow-back" className="text-lg"></ion-icon>
+              <IoArrowBack aria-hidden="true" className="text-lg" />
               <span>Back to Late Night Specials</span>
             </Link>
           </div>
@@ -48,7 +67,7 @@ export default function LateNightWallOfFamePage() {
             background: 'linear-gradient(135deg, rgba(220, 38, 38, 0.1) 0%, rgba(220, 38, 38, 0.05) 50%, rgba(245, 230, 211, 0.1) 100%)',
           }}
         >
-          <div className="absolute inset-0 opacity-5">
+          <div aria-hidden="true" className="absolute inset-0 opacity-5">
             <div className="absolute top-0 left-0 w-64 h-64 bg-primary rounded-full blur-3xl"></div>
             <div className="absolute bottom-0 right-0 w-64 h-64 bg-secondary rounded-full blur-3xl"></div>
           </div>
@@ -57,23 +76,24 @@ export default function LateNightWallOfFamePage() {
               Want to Be Featured?
             </h2>
             <p className="text-lg sm:text-xl text-neutral-700 mb-8">
-              Tag us <a href="https://instagram.com/knightscurryexpress" target="_blank" rel="noopener noreferrer" className="text-primary font-semibold hover:underline">@knightscurryexpress</a> in your late-night food pics and you might see yourself here!
+              Tag us <a href="https://instagram.com/knightscurryexpress" target="_blank" rel="noopener noreferrer" className="text-primary-dark font-semibold hover:underline">@knightscurryexpress<span className="sr-only"> (opens in a new tab)</span></a> in your late-night food pics and you might see yourself here!
             </p>
             <div className="flex flex-col sm:flex-row gap-4 sm:gap-6 justify-center items-center">
               <a
                 href="https://instagram.com/knightscurryexpress"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-3 px-8 py-4 bg-gradient-to-r from-purple-600 to-pink-600 text-white font-bold text-lg rounded-full shadow-xl hover:scale-105 transition-all duration-300 hover:shadow-2xl"
+                className="inline-flex items-center gap-3 px-8 py-4 bg-gradient-to-r from-purple-700 to-pink-700 text-white font-bold text-lg rounded-full shadow-xl hover:scale-105 transition-all duration-300 hover:shadow-2xl"
               >
-                <ion-icon name="logo-instagram" className="text-2xl"></ion-icon>
+                <IoLogoInstagram aria-hidden="true" className="text-2xl" />
                 <span>Follow on Instagram</span>
+                <span className="sr-only"> (opens in a new tab)</span>
               </a>
               <Link
                 href="/late-night-specials"
                 className="inline-flex items-center gap-3 px-8 py-4 bg-primary text-white font-bold text-lg rounded-full shadow-xl hover:bg-primary-dark hover:scale-105 transition-all duration-300 hover:shadow-2xl"
               >
-                <ion-icon name="restaurant-outline" className="text-2xl"></ion-icon>
+                <IoRestaurantOutline aria-hidden="true" className="text-2xl" />
                 <span>View Late Night Menu</span>
               </Link>
             </div>

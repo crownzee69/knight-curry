@@ -30,7 +30,7 @@ module.exports = {
           100: '#F5F5F5', // Light gray for sections
           200: '#EEEEEE', // Card borders
           300: '#E0E0E0', // Divider lines
-          600: '#757575', // Secondary text
+          600: '#595959', // Secondary text (WCAG AA >= 6.2:1 on cream/white)
           700: '#616161', // Body text
           800: '#424242', // Dark text
           900: '#212121', // Headlines

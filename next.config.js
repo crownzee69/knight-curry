@@ -46,16 +46,6 @@ const nextConfig = {
         ],
       },
       {
-        // Cache Next.js static files
-        source: '/_next/static/:path*',
-        headers: [
-          {
-            key: 'Cache-Control',
-            value: 'public, max-age=31536000, immutable',
-          },
-        ],
-      },
-      {
         // Cache fonts
         source: '/fonts/:path*',
         headers: [

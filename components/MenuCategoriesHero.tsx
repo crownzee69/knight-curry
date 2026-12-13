@@ -35,9 +35,9 @@ function MenuCategoriesHero() {
           </motion.h2>
 
           {/* Grid for categories */}
-          <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-1 sm:gap-2 lg:gap-3" role="list">
+          <ul className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-1 sm:gap-2 lg:gap-3">
             {menuCategories.map((category, index) => (
-              <motion.div
+              <motion.li
                 key={category.id}
                 initial={{ opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
@@ -46,7 +46,7 @@ function MenuCategoriesHero() {
               >
                 <Link
                   href={`/menu/${category.id}`}
-                  className="group flex flex-col items-center justify-center bg-transparent p-2 sm:p-3 lg:p-4 transition-all duration-300"
+                  className="group flex flex-col items-center justify-center bg-transparent p-2 sm:p-3 lg:p-4 rounded-xl transition-all duration-300 focus-visible:outline-white focus-visible:ring-2 focus-visible:ring-white"
                   prefetch={false}
                 >
                   <motion.div 
@@ -59,7 +59,7 @@ function MenuCategoriesHero() {
                         src={category.icon}
                         width={280}
                         height={280}
-                        alt={category.name}
+                        alt=""
                         className="w-full h-full object-contain"
                         loading="lazy"
                         sizes="(max-width: 640px) 128px, (max-width: 767px) 144px, (max-width: 1023px) 160px, 176px"
@@ -68,7 +68,7 @@ function MenuCategoriesHero() {
                     </div>
                   </motion.div>
                   <span 
-                    className="font-semibold text-white text-center transition-colors duration-300 group-hover:text-primary leading-tight"
+                    className="font-semibold text-white text-center transition-colors duration-300 group-hover:text-red-300 leading-tight"
                     style={{ 
                       fontSize: 'clamp(0.975rem, 1.3vw + 0.5rem, 1.3rem)',
                     }}
@@ -76,9 +76,9 @@ function MenuCategoriesHero() {
                     {category.shortName}
                   </span>
                 </Link>
-              </motion.div>
+              </motion.li>
             ))}
-          </div>
+          </ul>
         </div>
       </div>
     </section>

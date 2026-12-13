@@ -1,6 +1,7 @@
 'use client';
 
 import { useRouter } from 'next/navigation';
+import { IoArrowBack } from 'react-icons/io5';
 
 interface BackButtonProps {
   fallbackHref: string;
@@ -12,18 +13,21 @@ export default function BackButton({ fallbackHref, fallbackText }: BackButtonPro
 
   const handleBack = (e: React.MouseEvent<HTMLButtonElement>) => {
     e.preventDefault();
-    // Use browser's back navigation - this will go back to wherever the user came from
-    // This mimics the browser's back button behavior
-    router.back();
+    if (typeof window !== 'undefined' && window.history.length > 1) {
+      router.back();
+    } else {
+      router.push(fallbackHref);
+    }
   };
 
   return (
     <button
+      type="button"
       onClick={handleBack}
-      className="inline-flex items-center gap-2 text-primary hover:text-primary-dark font-semibold text-sm sm:text-base mb-6 sm:mb-8 transition-all duration-300 hover:gap-3 group"
+      className="inline-flex items-center gap-2 py-2 pr-3 text-primary-dark hover:text-primary font-semibold text-sm sm:text-base mb-6 sm:mb-8 transition-all duration-300 hover:gap-3 group"
     >
-      <ion-icon name="arrow-back" className="text-lg group-hover:-translate-x-1 transition-transform"></ion-icon>
-      {fallbackText}
+      <IoArrowBack aria-hidden="true" className="text-lg group-hover:-translate-x-1 transition-transform" />
+      <span>{fallbackText}</span>
     </button>
   );
 }

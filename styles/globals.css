@@ -15,6 +15,42 @@ button, a, [role="button"] {
 
 html {
   scroll-behavior: smooth;
+  scroll-padding-top: 112px;
+  scroll-padding-bottom: 100px;
+}
+
+@media (min-width: 768px) {
+  html {
+    scroll-padding-bottom: 24px;
+  }
+}
+
+/* Global accessible focus ring (WCAG 2.4.7 / 2.4.11) */
+:focus-visible {
+  outline: 3px solid #991B1B;
+  outline-offset: 2px;
+}
+
+@media (forced-colors: active) {
+  .forced-colors-solid-text {
+    background: none !important;
+    -webkit-text-fill-color: CanvasText !important;
+    color: CanvasText !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }
 
 /* Clean professional background */
@@ -36,14 +72,7 @@ h6 {
   @apply font-bold text-neutral-900;
 }
 
-/* Remove custom scrollbar for a cleaner, default look */
-::-webkit-scrollbar {
-  display: none;
-  /* Hide scrollbar for a cleaner look, optional */
-  width: 0px;
-  /* For Firefox/Edge */
-  background: transparent;
-}
+/* Keep native scrollbar visible for accessibility; hide only horizontal custom-scroll tracks via .scrollbar-hide */
 
 /* Hide scrollbar for category container */
 .scrollbar-hide {
@@ -483,13 +512,6 @@ body {
 }
 
 /* Instagram icon hover */
-.premium-social-icon:hover ion-icon[name="logo-instagram"] {
-  filter: drop-shadow(0 0 10px rgba(228, 64, 95, 0.6)) drop-shadow(0 0 15px rgba(228, 64, 95, 0.4)) !important;
-  transform: scale(1.1);
-}
-
-/* WhatsApp icon hover */
-.premium-social-icon:hover ion-icon[name="logo-whatsapp"] {
-  filter: drop-shadow(0 0 10px rgba(37, 211, 102, 0.6)) drop-shadow(0 0 15px rgba(37, 211, 102, 0.4)) !important;
+.premium-social-icon:hover svg {
   transform: scale(1.1);
 }

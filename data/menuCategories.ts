@@ -84,3 +84,58 @@ export function getCategoryMetadata(categoryId: string): CategoryMetadata | unde
 export function getCategoriesSorted(): CategoryMetadata[] {
   return [...categoryMetadata].sort((a, b) => a.displayOrder - b.displayOrder);
 }
+
+export const categorySeoMetadata: Record<string, { title: string; description: string }> = {
+  platters: {
+    title: 'Indian Food Platters Near UCF — From $11.99',
+    description:
+      'Cheap eats near UCF — halal Indian platters from $11.99. Big shareable comfort food perfect for group dinners near UCF. Knights Curry Express on University Blvd, Orlando.',
+  },
+  appetizers: {
+    title: 'Spicy Indian Appetizers Near UCF',
+    description:
+      'Craving spicy food near UCF? Try chicken 65, chilli paneer and masala fries at Knights Curry Express in Orlando. Halal, bold flavours, affordable.',
+  },
+  'street-food': {
+    title: 'Indian Street Food Near UCF',
+    description:
+      'Bold Indian street food near UCF in Orlando. Explore chaat, rolls and snacks at Knights Curry Express.',
+  },
+  'biryani-rice-specials': {
+    title: 'Chicken & Veg Biryani in Orlando Near UCF',
+    description:
+      'Order chicken biryani or veg biryani near UCF in Orlando. Fresh, halal, made to order — available late night at Knights Curry Express on University Blvd.',
+  },
+  'curries-veg': {
+    title: 'Vegetarian & Vegan Food Near UCF',
+    description:
+      'Vegetarian and vegan food near UCF — dal, chole, paneer curries and more at Knights Curry Express in Orlando. Halal, affordable, 16 oz portions.',
+  },
+  'curries-non-veg': {
+    title: 'Non-Veg Curries Near UCF',
+    description:
+      'Halal non-vegetarian curries in a 16 oz box near UCF in Orlando. Order at Knights Curry Express.',
+  },
+  'sandwiches-burgers-pizzas': {
+    title: 'Indian-Style Sandwiches, Burgers & Pizzas Near UCF',
+    description:
+      'Fusion sandwiches, burgers and pizzas with Indian flavors near UCF. Order at Knights Curry Express in Orlando.',
+  },
+  'south-indian-breads': {
+    title: 'South Indian Food & Breads Near UCF',
+    description:
+      'Dosas, idlis, naan and South Indian breads near UCF in Orlando at Knights Curry Express.',
+  },
+  'desserts-drinks': {
+    title: 'Indian Desserts & Drinks in Orlando',
+    description:
+      'Finish your meal with Indian desserts and drinks at Knights Curry Express near UCF in Orlando.',
+  },
+};
+
+export const legacyCategoryRedirects: Record<string, string> = {
+  'signature-partition-platters': 'platters',
+  biryani: 'biryani-rice-specials',
+  'snacks-sides': 'appetizers',
+  'street-classics': 'street-food',
+};

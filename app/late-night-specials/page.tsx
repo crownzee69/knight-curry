@@ -4,6 +4,7 @@ import Layout from '@/components/Layout';
 import HomepageBackground from '@/components/HomepageBackground';
 import Link from 'next/link';
 import Image from 'next/image';
+import { IoMoon, IoRestaurantOutline, IoArrowForward, IoCamera, IoImagesOutline } from 'react-icons/io5';
 import { getLateNightSpecials } from '@/data/menuDetails';
 import WallOfFameGallery from '@/components/WallOfFameGallery';
 
@@ -62,16 +63,16 @@ export default function LateNightSpecialsPage() {
               <div className="absolute bottom-0 right-0 w-32 h-32 bg-primary/8 rounded-tl-full transform translate-x-4 translate-y-4"></div>
               
               <div className="relative z-10">
-                <p className="text-xl sm:text-2xl md:text-3xl font-black text-primary mb-4 leading-tight">
+                <p className="text-xl sm:text-2xl md:text-3xl font-black text-primary-dark mb-4 leading-tight">
                   Big Platters. Fresh Ingredients. Bold Flavors. Small Prices.
                 </p>
                 <p className="text-base sm:text-lg md:text-xl text-neutral-800 font-semibold leading-relaxed">
                   Halal Indian{' '}
-                  <Link href="/menu/platters" className="underline decoration-primary/40 hover:decoration-primary transition-colors">
+                  <Link href="/menu/platters" className="underline decoration-primary-dark/60 hover:decoration-primary-dark text-neutral-900 font-bold transition-colors">
                     platters
                   </Link>{' '}
                   and street food, just minutes from UCF — perfect for late-night cravings.
-            </p>
+                </p>
               </div>
             </div>
           </div>
@@ -92,9 +93,9 @@ export default function LateNightSpecialsPage() {
               <div className="absolute top-0 right-0 w-32 h-32 bg-primary/5 rounded-bl-full transform translate-x-8 -translate-y-8"></div>
               
               <div className="relative z-10">
-                <h3 className="text-2xl sm:text-3xl font-display font-black text-neutral-900 mb-2 text-center">
+                <h2 className="text-2xl sm:text-3xl font-display font-black text-neutral-900 mb-2 text-center">
                   Late Night Hours
-                </h3>
+                </h2>
                 <p className="text-sm sm:text-base text-neutral-700 mb-4 text-center italic">
                   (we also serve full menu during this time)
                 </p>
@@ -139,20 +140,20 @@ export default function LateNightSpecialsPage() {
                     </div>
                     
                     {/* Enhanced Moon icon with glow - smaller on mobile */}
-                    <div className="absolute top-2 right-2 sm:top-3 sm:right-3 md:top-4 md:right-4 z-20">
+                    <div aria-hidden="true" className="absolute top-2 right-2 sm:top-3 sm:right-3 md:top-4 md:right-4 z-20">
                       <div className="relative">
                         <div className="absolute inset-0 bg-yellow-200/30 rounded-full blur-lg"></div>
-                        <ion-icon name="moon" className="text-2xl sm:text-3xl md:text-4xl text-yellow-200 relative z-10 drop-shadow-[0_0_12px_rgba(250,204,21,0.6)]"></ion-icon>
+                        <IoMoon aria-hidden="true" className="text-2xl sm:text-3xl md:text-4xl text-yellow-200 relative z-10 drop-shadow-[0_0_12px_rgba(250,204,21,0.6)]" />
                       </div>
                     </div>
                     
                     {/* Clock Icon Container - smaller on mobile */}
-                    <div className="flex-shrink-0 relative z-10 mb-1 sm:mb-2">
+                    <div aria-hidden="true" className="flex-shrink-0 relative z-10 mb-1 sm:mb-2">
                       <div className="relative">
                         {/* Glow effect behind clock */}
                         <div className="absolute inset-0 bg-primary/20 rounded-full blur-xl scale-110"></div>
                         {/* Clock SVG for 11pm-1am - Enhanced Night theme */}
-                        <svg width="70" height="70" viewBox="0 0 100 100" className="w-[70px] h-[70px] sm:w-[85px] sm:h-[85px] md:w-[100px] md:h-[100px] drop-shadow-[0_4px_20px_rgba(220,38,38,0.4)]">
+                        <svg aria-hidden="true" width="70" height="70" viewBox="0 0 100 100" className="w-[70px] h-[70px] sm:w-[85px] sm:h-[85px] md:w-[100px] md:h-[100px] drop-shadow-[0_4px_20px_rgba(220,38,38,0.4)]">
                           {/* Clock circle - darker with better contrast */}
                           <circle cx="50" cy="50" r="45" fill="rgba(15, 23, 42, 0.9)" stroke="rgba(148, 163, 184, 0.5)" strokeWidth="2.5"/>
                           {/* Filled arc from 11pm to 1am */}
@@ -188,8 +189,8 @@ export default function LateNightSpecialsPage() {
                     {/* Content */}
                     <div className="text-center z-10 space-y-1 sm:space-y-1.5 md:space-y-2">
                       <p className="font-bold text-yellow-50 text-xs sm:text-sm md:text-lg lg:text-xl tracking-tight leading-tight">Monday – Thursday</p>
-                      <p className="text-primary font-black text-sm sm:text-base md:text-xl lg:text-2xl tracking-tight leading-tight" style={{ textShadow: '0 0 12px rgba(220, 38, 38, 0.5)' }}>11:00 PM – 1:00 AM</p>
-                      <p className="text-[10px] sm:text-xs md:text-sm text-slate-300 font-medium">Late Night Specials</p>
+                      <p className="text-red-400 font-black text-sm sm:text-base md:text-xl lg:text-2xl tracking-tight leading-tight" style={{ textShadow: '0 0 12px rgba(248, 113, 113, 0.35)' }}>11:00 PM – 1:00 AM</p>
+                      <p className="text-xs sm:text-xs md:text-sm text-slate-200 font-medium">Late Night Specials</p>
                     </div>
                   </div>
 
@@ -231,20 +232,20 @@ export default function LateNightSpecialsPage() {
                     </div>
                     
                     {/* Enhanced Moon icon with glow - smaller on mobile */}
-                    <div className="absolute top-2 right-2 sm:top-3 sm:right-3 md:top-4 md:right-4 z-20">
+                    <div aria-hidden="true" className="absolute top-2 right-2 sm:top-3 sm:right-3 md:top-4 md:right-4 z-20">
                       <div className="relative">
                         <div className="absolute inset-0 bg-yellow-200/30 rounded-full blur-lg"></div>
-                        <ion-icon name="moon" className="text-2xl sm:text-3xl md:text-4xl text-yellow-200 relative z-10 drop-shadow-[0_0_12px_rgba(250,204,21,0.6)]"></ion-icon>
+                        <IoMoon aria-hidden="true" className="text-2xl sm:text-3xl md:text-4xl text-yellow-200 relative z-10 drop-shadow-[0_0_12px_rgba(250,204,21,0.6)]" />
                       </div>
                     </div>
                     
                     {/* Clock Icon Container - smaller on mobile */}
-                    <div className="flex-shrink-0 relative z-10 mb-1 sm:mb-2">
+                    <div aria-hidden="true" className="flex-shrink-0 relative z-10 mb-1 sm:mb-2">
                       <div className="relative">
                         {/* Glow effect behind clock */}
                         <div className="absolute inset-0 bg-primary/20 rounded-full blur-xl scale-110"></div>
                         {/* Clock SVG for 11pm-2:30am - Enhanced Night theme */}
-                        <svg width="70" height="70" viewBox="0 0 100 100" className="w-[70px] h-[70px] sm:w-[85px] sm:h-[85px] md:w-[100px] md:h-[100px] drop-shadow-[0_4px_20px_rgba(220,38,38,0.4)]">
+                        <svg aria-hidden="true" width="70" height="70" viewBox="0 0 100 100" className="w-[70px] h-[70px] sm:w-[85px] sm:h-[85px] md:w-[100px] md:h-[100px] drop-shadow-[0_4px_20px_rgba(220,38,38,0.4)]">
                           {/* Clock circle - darker with better contrast */}
                           <circle cx="50" cy="50" r="45" fill="rgba(15, 23, 42, 0.9)" stroke="rgba(148, 163, 184, 0.5)" strokeWidth="2.5"/>
                           {/* Filled arc from 11pm to 2:30am */}
@@ -280,8 +281,8 @@ export default function LateNightSpecialsPage() {
                     {/* Content */}
                     <div className="text-center z-10 space-y-1 sm:space-y-1.5 md:space-y-2">
                       <p className="font-bold text-yellow-50 text-xs sm:text-sm md:text-lg lg:text-xl tracking-tight leading-tight">Friday & Saturday</p>
-                      <p className="text-primary font-black text-sm sm:text-base md:text-xl lg:text-2xl tracking-tight leading-tight" style={{ textShadow: '0 0 12px rgba(220, 38, 38, 0.5)' }}>11:00 PM – 2:30 AM</p>
-                      <p className="text-[10px] sm:text-xs md:text-sm text-slate-300 font-medium">Extended Late Night</p>
+                      <p className="text-red-400 font-black text-sm sm:text-base md:text-xl lg:text-2xl tracking-tight leading-tight" style={{ textShadow: '0 0 12px rgba(248, 113, 113, 0.35)' }}>11:00 PM – 2:30 AM</p>
+                      <p className="text-xs sm:text-xs md:text-sm text-slate-200 font-medium">Extended Late Night</p>
                     </div>
                   </div>
                 </div>
@@ -374,7 +375,7 @@ export default function LateNightSpecialsPage() {
                   {/* Top accent line on hover */}
                   <div className="absolute top-0 left-0 right-0 h-0.5 bg-gradient-to-r from-transparent via-primary to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
 
-                  <h3 className="text-base sm:text-lg lg:text-xl font-bold text-neutral-900 mb-2 sm:mb-3 transition-all duration-300 group-hover:text-primary line-clamp-2 leading-tight" style={{
+                  <h3 className="text-base sm:text-lg lg:text-xl font-bold text-neutral-900 mb-2 sm:mb-3 transition-all duration-300 group-hover:text-primary-dark leading-tight" style={{
                     textShadow: '0 1px 2px rgba(0, 0, 0, 0.05)',
                   }}>
                     {displayName}
@@ -382,11 +383,11 @@ export default function LateNightSpecialsPage() {
 
                   <div className="flex items-center justify-between mb-2 sm:mb-3">
                     <span
-                      className="text-sm sm:text-base lg:text-lg font-medium text-green-600"
+                      className="text-sm sm:text-base lg:text-lg font-semibold text-green-700"
                     >
                       {item.price}
                     </span>
-                    <span className="text-xs sm:text-sm text-neutral-500 group-hover:text-primary transition-colors font-medium">
+                    <span className="text-xs sm:text-sm text-neutral-700 group-hover:text-primary-dark transition-colors font-medium">
                       View Details →
                     </span>
                   </div>
@@ -396,7 +397,7 @@ export default function LateNightSpecialsPage() {
                   </p>
 
                   {item.perfectFor && (
-                  <p className="text-xs sm:text-sm text-green-600 font-semibold italic leading-tight">
+                  <p className="text-xs sm:text-sm text-green-700 font-semibold italic leading-tight">
                       Perfect for: {item.perfectFor}
                   </p>
                   )}
@@ -432,12 +433,12 @@ export default function LateNightSpecialsPage() {
         <section className="py-4 sm:py-6 text-center">
           <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
             <Link
-              href="/menu"
+              href="/menu/platters"
               className="inline-flex items-center gap-2 px-6 sm:px-8 py-3 sm:py-4 bg-primary text-white font-bold text-base sm:text-lg rounded-full shadow-lg hover:bg-primary-dark hover:scale-105 transition-all duration-300 hover:shadow-xl"
             >
-              <ion-icon name="restaurant-outline" className="text-xl sm:text-2xl"></ion-icon>
+              <IoRestaurantOutline aria-hidden="true" className="text-xl sm:text-2xl" />
               <span>We also have full menu</span>
-              <ion-icon name="arrow-forward" className="text-lg sm:text-xl"></ion-icon>
+              <IoArrowForward aria-hidden="true" className="text-lg sm:text-xl" />
             </Link>
           </div>
         </section>
@@ -446,9 +447,9 @@ export default function LateNightSpecialsPage() {
         <section className="py-6 sm:py-8">
           <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="bg-green-50 border-2 border-green-200 rounded-xl sm:rounded-2xl p-5 sm:p-7 shadow-md">
-              <h3 className="text-lg sm:text-xl font-bold text-neutral-900 mb-3 sm:mb-4 text-center">
+              <h2 className="text-lg sm:text-xl font-bold text-neutral-900 mb-3 sm:mb-4 text-center">
                 Allergy Notice
-              </h3>
+              </h2>
               <p className="text-sm sm:text-base text-neutral-800 text-center leading-relaxed">
                 Many of our items contain or may come into contact with common allergens such as dairy, nuts, wheat, soy, eggs, and sesame. Ingredients can change and cross-contact may occur. Please read menu descriptions carefully and speak with a team member about your allergies before placing your order.
               </p>
@@ -461,13 +462,13 @@ export default function LateNightSpecialsPage() {
           <div className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8">
             <div className="text-center mb-6">
               <div className="inline-flex items-center justify-center gap-3 mb-4">
-                <ion-icon name="camera" className="text-4xl text-primary"></ion-icon>
+                <IoCamera aria-hidden="true" className="text-4xl text-primary-dark" />
                 <h2 className="text-3xl sm:text-4xl md:text-5xl font-display font-black text-neutral-900">
                   Late Night Wall of Fame
                 </h2>
               </div>
               <p className="text-base sm:text-lg text-neutral-700 mb-6 max-w-2xl mx-auto">
-                Follow us on Instagram <a href="https://instagram.com/knightscurryexpress" target="_blank" rel="noopener noreferrer" className="text-primary font-semibold hover:underline">@knightscurryexpress</a> for real late-night pics from UCF student and you might get featured (or win a free platter).
+                Follow us on Instagram <a href="https://instagram.com/knightscurryexpress" target="_blank" rel="noopener noreferrer" className="text-primary-dark font-semibold hover:underline">@knightscurryexpress<span className="sr-only"> (opens in a new tab)</span></a> for real late-night pics from UCF students and you might get featured (or win a free platter).
               </p>
               <p className="text-xl sm:text-2xl font-bold text-neutral-900">
                 Real Knights. Real Platters. Real Late Nights.
@@ -485,9 +486,9 @@ export default function LateNightSpecialsPage() {
                 href="/late-night-wall-of-fame"
                 className="inline-flex items-center gap-2 px-8 py-4 bg-primary text-white font-bold text-lg rounded-full shadow-xl hover:bg-primary-dark hover:scale-105 transition-all duration-300 hover:shadow-2xl"
               >
-                <ion-icon name="images-outline" className="text-2xl"></ion-icon>
+                <IoImagesOutline aria-hidden="true" className="text-2xl" />
                 <span>View More Late-Night Pics</span>
-                <ion-icon name="arrow-forward" className="text-xl"></ion-icon>
+                <IoArrowForward aria-hidden="true" className="text-xl" />
               </Link>
             </div>
           </div>

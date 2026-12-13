@@ -22,13 +22,23 @@ export async function generateMetadata({ params }: { params: Promise<{ itemId: s
   
   if (!item) {
     return {
-      title: 'Item Not Found - Knights Curry Express',
+      title: 'Item Not Found',
     };
   }
 
   return {
-    title: `${item.name} - ${item.price} | Knights Curry Express`,
+    title: `${item.name} - ${item.price}`,
     description: item.description,
+    alternates: {
+      canonical: `https://www.knightscurryexpress.com/menu/item/${item.id}`,
+    },
+    openGraph: {
+      title: `${item.name} - ${item.price} | Knights Curry Express`,
+      description: item.description,
+      url: `https://www.knightscurryexpress.com/menu/item/${item.id}`,
+      siteName: 'Knights Curry Express',
+      type: 'website',
+    },
   };
 }
 
@@ -59,13 +69,13 @@ export default async function MenuItemDetailPage({ params }: { params: Promise<{
       case 'mild':
         return 'bg-green-100 text-green-700 border-green-300';
       case 'medium':
-        return 'bg-primary/10 text-primary border-primary/30';
+        return 'bg-primary/10 text-primary-dark border-primary/40';
       case 'hot':
         return 'bg-orange-100 text-orange-700 border-orange-300';
       case 'very hot':
         return 'bg-red-100 text-red-700 border-red-300';
       default:
-        return 'bg-primary/10 text-primary border-primary/30';
+        return 'bg-primary/10 text-primary-dark border-primary/40';
     }
   };
 
@@ -131,7 +141,7 @@ export default async function MenuItemDetailPage({ params }: { params: Promise<{
                     </span>
                   </div>
                   <div className="flex items-center gap-4 flex-wrap">
-                    <span className="text-lg sm:text-xl md:text-2xl font-medium text-green-600">
+                    <span className="text-lg sm:text-xl md:text-2xl font-semibold text-green-700">
                       {item.price}
                     </span>
                     {item.tags && item.tags.length > 0 && (
@@ -139,7 +149,7 @@ export default async function MenuItemDetailPage({ params }: { params: Promise<{
                         {item.tags.filter(tag => tag !== 'Vegetarian').slice(0, 2).map((tag, index) => (
                           <span 
                             key={index}
-                            className="px-3 py-1 text-xs sm:text-sm font-semibold bg-primary/10 text-primary rounded-full border border-primary/20"
+                            className="px-3 py-1 text-xs sm:text-sm font-semibold bg-primary/10 text-primary-dark rounded-full border border-primary/40"
                           >
                             {tag}
                           </span>
@@ -166,9 +176,9 @@ export default async function MenuItemDetailPage({ params }: { params: Promise<{
                 {/* Chef Notes */}
                 {item.chefNotes && (
                   <div className="bg-gradient-to-br from-red-50 to-red-100/50 p-4 sm:p-6 rounded-xl sm:rounded-2xl border-l-4 border-primary shadow-md animate-fadeInUp" style={{ animationDelay: '0.2s' }}>
-                    <h3 className="text-lg sm:text-xl font-display font-bold text-primary mb-2 sm:mb-3">
+                    <h2 className="text-lg sm:text-xl font-display font-bold text-primary-dark mb-2 sm:mb-3">
                       Chef&apos;s Notes
-                    </h3>
+                    </h2>
                     <p className="text-sm sm:text-base text-neutral-800 leading-relaxed">
                       {item.chefNotes}
                     </p>
@@ -178,7 +188,7 @@ export default async function MenuItemDetailPage({ params }: { params: Promise<{
                 {/* Details Grid */}
                 <div className="grid grid-cols-2 gap-3 sm:gap-4 animate-fadeInUp" style={{ animationDelay: '0.3s' }}>
                   <div className="bg-gradient-to-br from-red-50/80 to-orange-50/80 p-4 sm:p-5 rounded-xl shadow-md hover:shadow-lg transition-all duration-300 hover:-translate-y-1 border border-primary/20">
-                    <h3 className="text-xs sm:text-sm font-semibold text-neutral-600 uppercase tracking-wide mb-2">Spice Level</h3>
+                    <h2 className="text-xs sm:text-sm font-semibold text-neutral-600 uppercase tracking-wide mb-2">Spice Level</h2>
                     <span className={`inline-block px-3 py-1.5 text-xs sm:text-sm font-bold rounded-full border-2 ${getSpiceColor(item.spiceLevel)}`}>
                         {item.spiceLevel}
                       </span>
@@ -186,7 +196,7 @@ export default async function MenuItemDetailPage({ params }: { params: Promise<{
 
                   {item.calories && (
                     <div className="bg-gradient-to-br from-red-50/80 to-orange-50/80 p-4 sm:p-5 rounded-xl shadow-md hover:shadow-lg transition-all duration-300 hover:-translate-y-1 border border-primary/20">
-                      <h3 className="text-xs sm:text-sm font-semibold text-neutral-600 uppercase tracking-wide mb-2">Calories</h3>
+                      <h2 className="text-xs sm:text-sm font-semibold text-neutral-600 uppercase tracking-wide mb-2">Calories</h2>
                       <p className="text-lg sm:text-xl font-display font-bold text-neutral-900">{item.calories}</p>
                     </div>
                   )}
@@ -200,9 +210,9 @@ export default async function MenuItemDetailPage({ params }: { params: Promise<{
                 {/* Nutritional Info */}
                 {item.nutritionalInfo && (
                   <div className="bg-gradient-to-br from-amber-50/90 to-orange-50/90 p-5 sm:p-6 lg:p-8 rounded-xl sm:rounded-2xl shadow-md border border-primary/20 animate-fadeInUp" style={{ animationDelay: '0.5s' }}>
-                    <h3 className="text-xl sm:text-2xl md:text-3xl font-display font-bold text-neutral-900 mb-4 sm:mb-6">
+                    <h2 className="text-xl sm:text-2xl md:text-3xl font-display font-bold text-neutral-900 mb-4 sm:mb-6">
                       Nutritional Information
-                    </h3>
+                    </h2>
                     <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4">
                       {item.nutritionalInfo.protein && (
                         <div className="px-4 py-3 bg-gradient-to-r from-neutral-50 to-neutral-100/50 rounded-lg border-l-3 border-neutral-900">
@@ -238,9 +248,9 @@ export default async function MenuItemDetailPage({ params }: { params: Promise<{
                 {/* Allergens */}
                 {item.allergens && item.allergens.length > 0 && (
                   <div className="bg-gradient-to-br from-red-50/90 to-pink-50/90 p-5 sm:p-6 lg:p-8 rounded-xl sm:rounded-2xl shadow-md border border-primary/20 animate-fadeInUp" style={{ animationDelay: '0.6s' }}>
-                    <h3 className="text-xl sm:text-2xl md:text-3xl font-display font-bold text-neutral-900 mb-4 sm:mb-6">
+                    <h2 className="text-xl sm:text-2xl md:text-3xl font-display font-bold text-neutral-900 mb-4 sm:mb-6">
                       Allergens
-                    </h3>
+                    </h2>
                     <div className="flex flex-wrap gap-2 sm:gap-3">
                       {item.allergens.map((allergen, index) => (
                         <span 
@@ -257,9 +267,9 @@ export default async function MenuItemDetailPage({ params }: { params: Promise<{
                 {/* Dietary Info */}
                 {item.dietaryInfo && item.dietaryInfo.length > 0 && (
                   <div className="bg-gradient-to-br from-green-50/90 to-emerald-50/90 p-5 sm:p-6 lg:p-8 rounded-xl sm:rounded-2xl shadow-md border border-primary/20 animate-fadeInUp" style={{ animationDelay: '0.7s' }}>
-                    <h3 className="text-xl sm:text-2xl md:text-3xl font-display font-bold text-neutral-900 mb-4 sm:mb-6">
+                    <h2 className="text-xl sm:text-2xl md:text-3xl font-display font-bold text-neutral-900 mb-4 sm:mb-6">
                       Dietary Information
-                    </h3>
+                    </h2>
                     <div className="flex flex-wrap gap-2 sm:gap-3">
                       {item.dietaryInfo.map((info, index) => (
                         <span 
@@ -282,7 +292,7 @@ export default async function MenuItemDetailPage({ params }: { params: Promise<{
                   </OrderNowButton>
                   <Link 
                     href={`/menu/${item.categoryId}`} 
-                    className="flex-1 px-6 sm:px-8 py-3.5 sm:py-4 bg-gradient-to-br from-neutral-50 to-neutral-100 text-primary border-2 border-primary font-bold text-base sm:text-lg rounded-xl shadow-md hover:shadow-lg hover:bg-primary/5 transition-all duration-300 active:scale-95 text-center"
+                    className="flex-1 px-6 sm:px-8 py-3.5 sm:py-4 bg-gradient-to-br from-neutral-50 to-neutral-100 text-primary-dark border-2 border-primary-dark font-bold text-base sm:text-lg rounded-xl shadow-md hover:shadow-lg hover:bg-primary/5 transition-all duration-300 active:scale-95 text-center"
                   >
                     View More Items
                   </Link>

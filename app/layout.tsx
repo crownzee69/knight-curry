@@ -69,16 +69,7 @@ export default function RootLayout({
       <head>
         <meta name="google-site-verification" content="Urf1u7zuIyHtY5V3UYtYMFfBmvzs6TWNgqxqqF4Z6YM" />
         {/* Preconnect to external origins */}
-        <link rel="preconnect" href="https://unpkg.com" crossOrigin="anonymous" />
-        <link rel="dns-prefetch" href="https://unpkg.com" />
         <link rel="preconnect" href="https://app.trysoro.com" crossOrigin="anonymous" />
-        {/* Preload critical logo asset */}
-        <link
-          rel="preload"
-          href="/assets/images/logo.svg"
-          as="image"
-          type="image/svg+xml"
-        />
         {/* Preload background image */}
         <link
           rel="preload"
@@ -90,59 +81,37 @@ export default function RootLayout({
       {/* Body tag is where globals.css applies bg-neutral-50 and pb-16 */}
       <body>
         {children}
-        <Script
-          type="module"
-          src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.esm.js"
-          strategy="lazyOnload"
-          defer
-        />
-        <Script
-          noModule
-          src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.js"
-          strategy="lazyOnload"
-          defer
-        />
-        {/* Service Worker Registration - Register early for better caching */}
+        {/* Service Worker Registration - Register after window load for optimal initial page rendering */}
         <Script
           id="sw-register"
-          strategy="afterInteractive"
+          strategy="lazyOnload"
           dangerouslySetInnerHTML={{
             __html: `
               if ('serviceWorker' in navigator) {
-                // Register immediately, don't wait for load event
-                navigator.serviceWorker.register('/sw.js', { scope: '/' })
-                  .then((registration) => {
-                    console.log('Service Worker registered:', registration.scope);
-                    
-                    // Ensure service worker is active
-                    if (registration.installing) {
-                      console.log('Service Worker installing...');
-                    } else if (registration.waiting) {
-                      console.log('Service Worker waiting...');
-                    } else if (registration.active) {
-                      console.log('Service Worker active');
-                    }
-                    
-                    // Check for updates periodically
-                    setInterval(() => {
-                      registration.update();
-                    }, 60 * 60 * 1000); // Check every hour
-                    
-                    // Handle updates
-                    registration.addEventListener('updatefound', () => {
-                      const newWorker = registration.installing;
-                      if (newWorker) {
-                        newWorker.addEventListener('statechange', () => {
-                          if (newWorker.state === 'installed' && navigator.serviceWorker.controller) {
-                            console.log('New service worker available. Reload to update.');
-                          }
-                        });
-                      }
+                window.addEventListener('load', function() {
+                  navigator.serviceWorker.register('/sw.js', { scope: '/' })
+                    .then(function(registration) {
+                      console.log('Service Worker registered:', registration.scope);
+                      
+                      setInterval(function() {
+                        registration.update();
+                      }, 60 * 60 * 1000);
+                      
+                      registration.addEventListener('updatefound', function() {
+                        var newWorker = registration.installing;
+                        if (newWorker) {
+                          newWorker.addEventListener('statechange', function() {
+                            if (newWorker.state === 'installed' && navigator.serviceWorker.controller) {
+                              console.log('New service worker available.');
+                            }
+                          });
+                        }
+                      });
+                    })
+                    .catch(function(error) {
+                      console.error('Service Worker registration failed:', error);
                     });
-                  })
-                  .catch((error) => {
-                    console.error('Service Worker registration failed:', error);
-                  });
+                });
               }
             `,
           }}

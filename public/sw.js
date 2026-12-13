@@ -1,14 +1,15 @@
 // Service Worker for caching images and data
-const CACHE_NAME = 'knight-curry-v4';
-const IMAGE_CACHE = 'knight-curry-images-v4';
-const DATA_CACHE = 'knight-curry-data-v4';
+const CACHE_NAME = 'knight-curry-v5';
+const IMAGE_CACHE = 'knight-curry-images-v5';
+const DATA_CACHE = 'knight-curry-data-v5';
 
 // Assets to cache on install
 const STATIC_ASSETS = [
   '/',
-  '/menu',
+  '/menu/platters',
   '/about',
   '/location-and-hours',
+  '/accessibility',
 ];
 
 // Image extensions to cache

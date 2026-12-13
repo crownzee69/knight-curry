@@ -2,7 +2,8 @@
 
 import { motion } from 'framer-motion';
 
-export default function About() {
+export default function About({ headingLevel = 'h1' }: { headingLevel?: 'h1' | 'h2' }) {
+  const Heading = headingLevel;
 
   return (
     <section className="py-8 sm:py-12 lg:py-16 text-center relative" aria-labelledby="about-label" id="about">
@@ -33,9 +34,9 @@ export default function About() {
           
           <div className="mb-4 sm:mb-6 lg:mb-8 relative z-10">
             {/* Big "About Us" Text */}
-            <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl xl:text-7xl font-display font-black text-black mb-3 sm:mb-4 lg:mb-6 leading-tight px-2 drop-shadow-lg" id="about-label">
+            <Heading className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl xl:text-7xl font-display font-black text-black mb-3 sm:mb-4 lg:mb-6 leading-tight px-2 drop-shadow-lg" id="about-label">
               About Us
-            </h1>
+            </Heading>
             
             <p className="text-base sm:text-xl md:text-2xl text-neutral-700 leading-relaxed max-w-4xl mx-auto px-2 font-medium">
               Knights Curry Express brings bold, Halal Indian flavors to the UCF area with a modern, student-friendly twist. From partition platters loaded with curries, rice, and naan to late-night biryani, we&apos;re here to fuel hungry Knights with fresh, affordable comfort food.

@@ -1,7 +1,7 @@
 import { redirect } from 'next/navigation';
 
 export default function MenuPage() {
-  // Redirect to default category page
-  redirect('/menu/signature-partition-platters');
+  // Redirect to default valid category page
+  redirect('/menu/platters');
 }
 

@@ -10,7 +10,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     '/about',
     '/location-and-hours',
     '/privacy-policy',
-    '/menu',
+    '/accessibility',
     '/late-night-specials',
     '/late-night-wall-of-fame',
   ].map((route) => ({

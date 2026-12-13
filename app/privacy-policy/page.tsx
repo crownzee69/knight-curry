@@ -1,5 +1,23 @@
+import type { Metadata } from 'next';
 import Layout from '@/components/Layout';
 import HomepageBackground from '@/components/HomepageBackground';
+
+export const metadata: Metadata = {
+  title: 'Privacy Policy',
+  description:
+    'Read the Privacy Policy for Knights Curry Express in Orlando, FL regarding how we collect, use, and protect your information.',
+  alternates: {
+    canonical: 'https://www.knightscurryexpress.com/privacy-policy',
+  },
+  openGraph: {
+    title: 'Privacy Policy | Knights Curry Express',
+    description:
+      'How Knights Curry Express handles and safeguards customer information.',
+    url: 'https://www.knightscurryexpress.com/privacy-policy',
+    siteName: 'Knights Curry Express',
+    type: 'website',
+  },
+};
 
 export default function PrivacyPolicyPage() {
   return (
@@ -11,7 +29,7 @@ export default function PrivacyPolicyPage() {
           <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
             {/* Header */}
             <div className="mb-8 sm:mb-12 text-center">
-              <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-display font-black text-primary mb-4">
+              <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-display font-black text-primary-dark mb-4">
                 Privacy Policy
               </h1>
               <p className="text-sm sm:text-base text-neutral-600">
@@ -132,8 +150,16 @@ export default function PrivacyPolicyPage() {
                   </p>
                   <p className="text-neutral-700 leading-relaxed mt-2">
                     <strong>Knights Curry Express</strong><br />
-                    Email: info@knightscurryexpress.com<br />
-                    Phone: (407) XXX-XXXX
+                    11565 University Blvd #4, Orlando, FL 32817<br />
+                    Email:{' '}
+                    <a href="mailto:knightcurryexpress@gmail.com" className="text-primary-dark font-semibold underline hover:text-primary">
+                      knightcurryexpress@gmail.com
+                    </a>
+                    <br />
+                    Phone:{' '}
+                    <a href="tel:+14072032499" className="text-primary-dark font-semibold underline hover:text-primary">
+                      (407) 203-2499
+                    </a>
                   </p>
                 </section>
               </div>

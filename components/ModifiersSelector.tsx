@@ -35,24 +35,24 @@ export default function ModifiersSelector({ modifiers }: ModifiersSelectorProps)
   const getSpiceLevelColors = (option: string) => {
     switch (option.toLowerCase()) {
       case 'mild':
-        return 'bg-green-100 text-green-800 border-green-300 hover:bg-green-200';
+        return 'bg-green-100 text-green-800 border-green-400';
       case 'medium':
-        return 'bg-orange-100 text-orange-800 border-orange-300 hover:bg-orange-200';
+        return 'bg-orange-100 text-orange-800 border-orange-400';
       case 'hot':
-        return 'bg-red-200 text-red-900 border-red-400 hover:bg-red-300';
+        return 'bg-red-200 text-red-900 border-red-400';
       default:
-        return 'bg-white text-neutral-600 border-neutral-300';
+        return 'bg-white text-neutral-800 border-neutral-500';
     }
   };
 
   const getProteinTypeColors = (option: string) => {
     switch (option.toLowerCase()) {
       case 'chicken':
-        return 'bg-amber-100 text-amber-800 border-amber-300 hover:bg-amber-200';
+        return 'bg-amber-100 text-amber-900 border-amber-400';
       case 'lamb':
-        return 'bg-rose-200 text-rose-900 border-rose-400 hover:bg-rose-300';
+        return 'bg-rose-200 text-rose-900 border-rose-400';
       default:
-        return 'bg-white text-neutral-600 border-neutral-300';
+        return 'bg-white text-neutral-800 border-neutral-500';
     }
   };
 
@@ -61,55 +61,53 @@ export default function ModifiersSelector({ modifiers }: ModifiersSelectorProps)
   }
 
   return (
-    <div className="bg-gradient-to-br from-amber-50/90 via-orange-50/80 to-red-50/90 p-5 sm:p-6 lg:p-8 rounded-xl sm:rounded-2xl shadow-md border border-primary/20 animate-fadeInUp">
-      <h3 className="text-xl sm:text-2xl md:text-3xl font-display font-bold text-neutral-900 mb-4 sm:mb-6">
+    <div className="bg-gradient-to-br from-amber-50/90 via-orange-50/80 to-red-50/90 p-5 sm:p-6 lg:p-8 rounded-xl sm:rounded-2xl shadow-md border border-primary/25 animate-fadeInUp">
+      <h2 className="text-xl sm:text-2xl md:text-3xl font-display font-bold text-neutral-900 mb-4 sm:mb-6">
         Customize Your Order
-      </h3>
+      </h2>
       <div className="space-y-4 sm:space-y-5">
         {modifiers.map((modifier, index) => {
           const isSpiceLevel = modifier.name === 'Spice Level';
           const isProteinType = modifier.name === 'Protein Type';
           const isDisplayOnly = isSpiceLevel || isProteinType;
-          
+
           return (
-            <div key={index} className="space-y-2 sm:space-y-3">
-              <label className="block text-sm sm:text-base font-semibold text-neutral-700 mb-2">
+            <fieldset key={index} className="space-y-2 sm:space-y-3 border-0 p-0 m-0">
+              <legend className="block text-sm sm:text-base font-semibold text-neutral-800 mb-2">
                 {modifier.name}
                 {isDisplayOnly && (
-                  <span className="ml-2 text-xs text-neutral-500 font-normal">(Available options)</span>
+                  <span className="ml-2 text-xs text-neutral-600 font-normal">(Available options)</span>
                 )}
-              </label>
+              </legend>
               <div className="flex flex-wrap gap-2 sm:gap-3">
                 {modifier.options.map((option) => {
-                  // For display-only modifiers, never show as selected
-                  const isSelected = isDisplayOnly 
-                    ? false 
-                    : selectedModifiers[modifier.name] === option;
-                  
-                  // Get color classes for display-only modifiers
-                  let displayColors = '';
-                  if (isSpiceLevel) {
-                    displayColors = getSpiceLevelColors(option);
-                  } else if (isProteinType) {
-                    displayColors = getProteinTypeColors(option);
+                  const isSelected = !isDisplayOnly && selectedModifiers[modifier.name] === option;
+
+                  if (isDisplayOnly) {
+                    const displayColors = isSpiceLevel
+                      ? getSpiceLevelColors(option)
+                      : getProteinTypeColors(option);
+
+                    return (
+                      <span
+                        key={option}
+                        className={`px-4 py-2.5 sm:px-5 sm:py-3 text-sm sm:text-base font-semibold rounded-lg border-2 ${displayColors}`}
+                      >
+                        {option}
+                      </span>
+                    );
                   }
-                  
+
                   return (
                     <button
                       key={option}
                       type="button"
+                      aria-pressed={isSelected}
                       onClick={() => handleModifierChange(modifier.name, option)}
-                      disabled={isDisplayOnly}
-                      className={`px-4 py-2.5 sm:px-5 sm:py-3 text-sm sm:text-base font-semibold rounded-lg border-2 transition-all duration-300 ${
-                        isDisplayOnly
-                          ? `cursor-default ${displayColors}`
-                          : 'cursor-pointer'
-                      } ${
-                        !isDisplayOnly && isSelected
-                          ? 'bg-primary text-white border-primary shadow-md scale-105'
-                          : !isDisplayOnly
-                          ? 'bg-white text-neutral-700 border-neutral-300 hover:border-primary/50 hover:bg-primary/5'
-                          : ''
+                      className={`px-4 py-2.5 sm:px-5 sm:py-3 text-sm sm:text-base font-semibold rounded-lg border-2 transition-all duration-300 cursor-pointer ${
+                        isSelected
+                          ? 'bg-primary text-white border-primary-dark shadow-md scale-105'
+                          : 'bg-white text-neutral-800 border-neutral-600 hover:border-primary-dark hover:bg-primary/5'
                       }`}
                     >
                       {option}
@@ -117,17 +115,20 @@ export default function ModifiersSelector({ modifiers }: ModifiersSelectorProps)
                   );
                 })}
               </div>
-            </div>
+            </fieldset>
           );
         })}
       </div>
       {Object.keys(selectedModifiers).some(key => key !== 'Spice Level' && key !== 'Protein Type') && (
-        <div className="mt-4 sm:mt-5 pt-4 sm:pt-5 border-t border-primary/20">
-          <p className="text-xs sm:text-sm text-neutral-600 italic">
+        <div aria-live="polite" aria-atomic="true" className="mt-4 sm:mt-5 pt-4 sm:pt-5 border-t border-primary/25 space-y-1">
+          <p className="text-xs sm:text-sm text-neutral-800 font-medium">
             Your selections: {Object.entries(selectedModifiers)
               .filter(([key]) => key !== 'Spice Level' && key !== 'Protein Type')
               .map(([, value]) => value)
               .join(', ')}
+          </p>
+          <p className="text-xs text-neutral-700 italic">
+            Preview only — please confirm your final options during checkout on our online ordering portal.
           </p>
         </div>
       )}

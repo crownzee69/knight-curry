@@ -22,7 +22,27 @@ export default function SplashAnimation() {
   const [isRendered, setIsRendered] = useState(true);
 
   useEffect(() => {
+    try {
+      if (
+        window.matchMedia('(prefers-reduced-motion: reduce)').matches ||
+        sessionStorage.getItem('splash_shown')
+      ) {
+        setIsRendered(false);
+        return;
+      }
+      sessionStorage.setItem('splash_shown', '1');
+    } catch {
+      // Ignore storage errors in private browsing
+    }
+
     setIsMounted(true);
+
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        setIsRendered(false);
+      }
+    };
+    window.addEventListener('keydown', handleKeyDown);
 
     // Start fading out after 1.8 seconds (reduced from 2.5s)
     const fadeTimer = setTimeout(() => setIsVisible(false), 1800);
@@ -31,6 +51,7 @@ export default function SplashAnimation() {
     const removeTimer = setTimeout(() => setIsRendered(false), 2800);
 
     return () => {
+      window.removeEventListener('keydown', handleKeyDown);
       clearTimeout(fadeTimer);
       clearTimeout(removeTimer);
     };
@@ -41,10 +62,19 @@ export default function SplashAnimation() {
 
   return (
     <div
+      role="region"
+      aria-label="Welcome splash animation"
       className={`fixed inset-0 z-[9999] flex flex-col items-center justify-center overflow-hidden bg-neutral-950 transition-all duration-1000 ease-in-out ${
         isVisible ? 'opacity-100' : 'opacity-0 pointer-events-none blur-sm'
       }`}
     >
+      <button
+        type="button"
+        onClick={() => setIsRendered(false)}
+        className="absolute top-4 right-4 z-50 px-3 py-1.5 text-xs font-semibold text-amber-300 bg-neutral-900/90 border border-amber-400/50 rounded-md hover:bg-neutral-800 focus-visible:outline focus-visible:outline-2 focus-visible:outline-white"
+      >
+        Skip Intro
+      </button>
       {/* Subtle noise background for premium texture */}
       <div className="absolute inset-0 opacity-[0.03] mix-blend-overlay pointer-events-none" style={{ backgroundImage: 'url("data:image/svg+xml,%3Csvg viewBox=%220 0 200 200%22 xmlns=%22http://www.w3.org/2000/svg%22%3E%3Cfilter id=%22noiseFilter%22%3E%3CfeTurbulence type=%22fractalNoise%22 baseFrequency=%220.65%22 numOctaves=%223%22 stitchTiles=%22stitch%22/%3E%3C/filter%3E%3Crect width=%22100%25%22 height=%22100%25%22 filter=%22url(%23noiseFilter)%22/%3E%3C/svg%3E")' }} />
 
@@ -58,7 +88,7 @@ export default function SplashAnimation() {
           className="absolute z-20"
           style={{ willChange: 'transform' }}
         >
-          <svg viewBox="0 0 100 60" className="w-48 h-48 drop-shadow-[0_0_15px_rgba(245,158,11,0.6)] overflow-visible">
+          <svg aria-hidden="true" viewBox="0 0 100 60" className="w-48 h-48 drop-shadow-[0_0_15px_rgba(245,158,11,0.6)] overflow-visible">
             {/* Bowl body */}
             <motion.path
               d="M20,30 Q20,55 50,55 Q80,55 80,30 Z"
@@ -128,7 +158,7 @@ export default function SplashAnimation() {
             initial={{ opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 2.8, duration: 0.8 }}
-            className="text-amber-500 font-poppins text-xs md:text-sm tracking-[0.5em] uppercase font-bold mt-4 drop-shadow-md whitespace-nowrap"
+            className="text-amber-500 font-poppins text-xs md:text-sm tracking-[0.25em] sm:tracking-[0.5em] uppercase font-bold mt-4 drop-shadow-md text-center px-4"
           >
             Authentic Indian Flavors
           </motion.p>

@@ -31,7 +31,12 @@ export default function OrderNowButton({ className, children }: OrderNowButtonPr
 
   return (
     <>
-      <button onClick={handleOrderClick} className={className}>
+      <button
+        type="button"
+        aria-haspopup="dialog"
+        onClick={handleOrderClick}
+        className={className}
+      >
         {children || 'Order Now'}
       </button>
 

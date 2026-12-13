@@ -3,12 +3,22 @@
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { memo, useCallback } from 'react';
+import { 
+  IoHome, 
+  IoHomeOutline, 
+  IoRestaurant, 
+  IoRestaurantOutline, 
+  IoMoon, 
+  IoMoonOutline, 
+  IoTime, 
+  IoTimeOutline 
+} from 'react-icons/io5';
 
 const navItems = [
-  { href: '/', label: 'Home', icon: 'home-outline', activeIcon: 'home' },
-  { href: '/menu', label: 'Menu', icon: 'restaurant-outline', activeIcon: 'restaurant' },
-  { href: '/late-night-specials', label: 'Late Night', icon: 'moon-outline', activeIcon: 'moon' },
-  { href: '/location-and-hours', label: 'Hours', icon: 'time-outline', activeIcon: 'time' },
+  { href: '/', label: 'Home', Icon: IoHomeOutline, ActiveIcon: IoHome },
+  { href: '/menu', label: 'Menu', Icon: IoRestaurantOutline, ActiveIcon: IoRestaurant },
+  { href: '/late-night-specials', label: 'Late Night', Icon: IoMoonOutline, ActiveIcon: IoMoon },
+  { href: '/location-and-hours', label: 'Hours', Icon: IoTimeOutline, ActiveIcon: IoTime },
 ] as const;
 
 const NavItem = memo(({ 
@@ -18,6 +28,8 @@ const NavItem = memo(({
   item: typeof navItems[number]; 
   isActive: boolean;
 }) => {
+  const IconComponent = isActive ? item.ActiveIcon : item.Icon;
+
   return (
     <Link
       href={item.href}
@@ -31,11 +43,11 @@ const NavItem = memo(({
           isActive ? 'bg-red-600 shadow-lg shadow-red-300/40' : 'bg-gray-100'
         }`}
       >
-        <ion-icon
-          name={isActive ? item.activeIcon : item.icon}
+        <IconComponent
+          size={22}
+          aria-hidden="true"
           style={{
-            color: isActive ? '#FFFFFF' : '#6B7280',
-            fontSize: '22px',
+            color: isActive ? '#FFFFFF' : '#4B5563',
           }}
         />
       </div>
@@ -62,7 +74,7 @@ export default function MobileNav() {
   return (
     <nav 
       className="fixed bottom-3 left-1/2 -translate-x-1/2 z-50 md:hidden rounded-3xl shadow-xl border border-green-300/50 w-[92%] px-3 py-2"
-      aria-label="Mobile Navigation"
+      aria-label="Mobile bottom navigation"
       style={{ 
         paddingBottom: 'calc(env(safe-area-inset-bottom) + 4px)',
         backgroundColor: '#7F1D1D',

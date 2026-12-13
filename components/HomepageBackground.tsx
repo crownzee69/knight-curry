@@ -35,6 +35,7 @@ export default function HomepageBackground() {
     <>
       <div
         ref={bgRef}
+        aria-hidden="true"
         className="fixed top-0 left-0 right-0 -z-10"
         style={{
           backgroundImage: "url('/assets/background/1.jpg')",
@@ -48,6 +49,7 @@ export default function HomepageBackground() {
       />
       <div
         ref={overlayRef}
+        aria-hidden="true"
         className="fixed top-0 left-0 right-0 -z-[9] pointer-events-none"
         style={{
           backgroundColor: 'rgba(255, 255, 255, 0.8)',

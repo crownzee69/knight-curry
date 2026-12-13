@@ -88,7 +88,7 @@ export default function Home() {
         <Hero />
 
         <MenuCategoriesHero />
-        <About />
+        <About headingLevel="h2" />
       </article>
     </Layout>
   );
